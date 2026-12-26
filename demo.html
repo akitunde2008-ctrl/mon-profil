@@ -13,28 +13,38 @@ nav { position:sticky; top:0; background:rgba(67,20,7,.95); padding:15px 25px; d
 nav .logo { font-weight:bold; font-size:22px; color:#fdba74; }
 nav a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; }
 nav a:hover { color:#fdba74; }
-.hero { text-align:center; padding:110px 20px; color:white; background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover; }
+.hero { text-align:center; padding:100px 20px; color:white; background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover; }
 .hero h1 { font-size:52px; margin-bottom:12px; }
 .hero p { font-size:20px; margin-bottom:28px; }
 .bouton { display:inline-block; background:#ea580c; color:white; padding:14px 32px; border-radius:30px; text-decoration:none; font-weight:bold; margin:6px; transition:.3s; }
 .bouton:hover { background:#c2410c; transform:translateY(-3px); }
 .bouton.vert { background:#22c55e; color:black; }
-section { max-width:1050px; margin:auto; padding:65px 20px; text-align:center; }
+.page { display:flex; align-items:flex-start; max-width:1300px; margin:auto; }
+.feuille-menu { position:sticky; top:70px; width:310px; flex-shrink:0; background:white; margin:30px 0 30px 20px; padding:25px 22px; border-radius:18px; box-shadow:0 8px 25px rgba(0,0,0,.14); border-top:8px solid #ea580c; max-height:calc(100vh - 95px); overflow-y:auto; }
+.feuille-menu h2 { font-size:24px; text-align:center; margin-bottom:5px; }
+.feuille-menu .sous { text-align:center; color:#78716c; font-size:14px; margin-bottom:18px; }
+.plat { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px dashed #fed7aa; }
+.plat .nom-plat { font-weight:bold; font-size:15px; }
+.plat .prix-plat { color:#ea580c; font-weight:bold; white-space:nowrap; font-size:15px; }
+.plat a { background:#22c55e; color:black; text-decoration:none; font-weight:bold; font-size:13px; padding:7px 12px; border-radius:20px; white-space:nowrap; }
+.feuille-menu .note { text-align:center; color:#78716c; font-size:13px; margin-top:16px; line-height:1.6; }
+.contenu { flex:1; min-width:0; }
+section { max-width:950px; margin:auto; padding:60px 20px; text-align:center; }
 h2 { font-size:32px; color:#9a3412; margin-bottom:12px; }
 .sous-titre { color:#78716c; margin-bottom:35px; }
 .cartes { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; }
-.carte { background:white; border-radius:18px; width:300px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.12); transition:.3s; text-align:left; }
+.carte { background:white; border-radius:18px; width:290px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.12); transition:.3s; text-align:left; }
 .carte:hover { transform:translateY(-8px); }
-.carte img { width:100%; height:190px; object-fit:cover; }
-.carte .contenu { padding:20px; }
+.carte img { width:100%; height:185px; object-fit:cover; }
+.carte .interieur { padding:20px; }
 .carte h3 { color:#9a3412; margin-bottom:8px; }
 .carte p { color:#57534e; line-height:1.5; }
 .prix { font-size:22px; font-weight:bold; color:#ea580c; margin:14px 0; }
 .carte .bouton { padding:11px 24px; margin:0; }
 .stats { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
-.stat { background:#9a3412; color:white; padding:28px; border-radius:18px; width:220px; }
-.stat .nombre { font-size:36px; font-weight:bold; color:#fdba74; }
-.avis-carte { background:white; padding:28px 22px; border-radius:18px; width:300px; box-shadow:0 8px 25px rgba(0,0,0,.1); }
+.stat { background:#9a3412; color:white; padding:28px; border-radius:18px; width:205px; }
+.stat .nombre { font-size:34px; font-weight:bold; color:#fdba74; }
+.avis-carte { background:white; padding:28px 22px; border-radius:18px; width:290px; box-shadow:0 8px 25px rgba(0,0,0,.1); }
 .etoiles { color:#f59e0b; font-size:20px; margin-bottom:12px; }
 .avis-carte p { font-style:italic; color:#57534e; line-height:1.6; margin-bottom:14px; }
 .nom { font-weight:bold; color:#9a3412; }
@@ -46,6 +56,10 @@ form button { width:100%; margin-top:24px; border:none; cursor:pointer; font-siz
 .whatsapp { position:fixed; bottom:22px; right:22px; background:#25d366; color:white; width:62px; height:62px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:31px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:20; }
 footer { background:#431407; color:white; text-align:center; padding:32px 20px; line-height:1.9; }
 footer a { color:#fdba74; }
+@media (max-width:900px){
+  .page { flex-direction:column; }
+  .feuille-menu { position:static; width:auto; margin:25px 20px 0; max-height:none; align-self:stretch; }
+}
 </style>
 </head>
 <body>
@@ -62,11 +76,26 @@ footer a { color:#fdba74; }
 
 <div class="hero" id="accueil">
 <h1>Chez Mama</h1>
-<p>La cuisine béninoise faite maison, au cœur de Porto-Novo 🇧🇯</p>
+<p>La cuisine béninoise faite maison, au cœur de Porto-Novo</p>
 <a class="bouton" href="#menu">Voir le menu</a>
 <a class="bouton vert" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander" target="_blank">💬 Commander sur WhatsApp</a>
 </div>
 
+<div class="page">
+
+<aside class="feuille-menu">
+<h2>📋 Notre menu</h2>
+<p class="sous">Choisis ton plat, clique, commande</p>
+<div class="plat"><span class="nom-plat">🍚 Riz au gras + poulet</span><span class="prix-plat">1 500 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20riz%20au%20gras%20poulet%20(1500%20FCFA)" target="_blank">Commander</a></div>
+<div class="plat"><span class="nom-plat">🍝 Spaghetti sauté</span><span class="prix-plat">1 000 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20spaghetti%20saute%20(1000%20FCFA)" target="_blank">Commander</a></div>
+<div class="plat"><span class="nom-plat">🍗 Poulet braisé entier</span><span class="prix-plat">4 500 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poulet%20braise%20entier%20(4500%20FCFA)" target="_blank">Commander</a></div>
+<div class="plat"><span class="nom-plat">🥘 Pâte + sauce graine</span><span class="prix-plat">1 200 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20une%20pate%20sauce%20graine%20(1200%20FCFA)" target="_blank">Commander</a></div>
+<div class="plat"><span class="nom-plat">🐟 Poisson + attiéké</span><span class="prix-plat">2 000 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poisson%20braise%20attieke%20(2000%20FCFA)" target="_blank">Commander</a></div>
+<div class="plat"><span class="nom-plat">🥤 Jus naturels</span><span class="prix-plat">500 F</span><a href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20jus%20naturel%20(500%20FCFA)" target="_blank">Commander</a></div>
+<p class="note">🕐 Tous les jours 8h - 22h<br>🛵 Livraison à Porto-Novo<br>📱 01 59 76 18 21</p>
+</aside>
+
+<div class="contenu">
 <section>
 <h2>Pourquoi nous choisir ?</h2>
 <p class="sous-titre">Des plats frais, généreux et préparés chaque jour</p>
@@ -79,15 +108,15 @@ footer a { color:#fdba74; }
 </section>
 
 <section id="menu">
-<h2>Notre menu</h2>
-<p class="sous-titre">Clique sur Commander, le message est déjà écrit pour toi</p>
+<h2>Nos plats en images</h2>
+<p class="sous-titre">Le menu complet est à gauche, toujours visible</p>
 <div class="cartes">
-<div class="carte"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800" alt="Riz au gras"><div class="contenu"><h3>Riz au gras + poulet</h3><p>Riz parfumé, poulet braisé, sauce tomate maison.</p><p class="prix">1 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20riz%20au%20gras%20poulet%20(1500%20FCFA)" target="_blank">Commander</a></div></div>
-<div class="carte"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800" alt="Spaghetti"><div class="contenu"><h3>Spaghetti sauté</h3><p>Légumes frais, viande ou poisson au choix.</p><p class="prix">1 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20spaghetti%20saute%20(1000%20FCFA)" target="_blank">Commander</a></div></div>
-<div class="carte"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="Grillades"><div class="contenu"><h3>Poulet braisé entier</h3><p>Mariné aux épices, braisé au feu de bois.</p><p class="prix">4 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poulet%20braise%20entier%20(4500%20FCFA)" target="_blank">Commander</a></div></div>
-<div class="carte"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800" alt="Plat traditionnel"><div class="contenu"><h3>Pâte + sauce graine</h3><p>Le plat traditionnel, riche et savoureux.</p><p class="prix">1 200 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20une%20pate%20sauce%20graine%20(1200%20FCFA)" target="_blank">Commander</a></div></div>
-<div class="carte"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800" alt="Poisson"><div class="contenu"><h3>Poisson braisé + attiéké</h3><p>Poisson frais, attiéké, oignons, piment.</p><p class="prix">2 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poisson%20braise%20attieke%20(2000%20FCFA)" target="_blank">Commander</a></div></div>
-<div class="carte"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800" alt="Jus naturel"><div class="contenu"><h3>Jus naturels</h3><p>Bissap, gingembre, ananas. Frais et maison.</p><p class="prix">500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20jus%20naturel%20(500%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800" alt="Riz au gras"><div class="interieur"><h3>Riz au gras + poulet</h3><p>Riz parfumé, poulet braisé, sauce tomate maison.</p><p class="prix">1 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20riz%20au%20gras%20poulet%20(1500%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800" alt="Spaghetti"><div class="interieur"><h3>Spaghetti sauté</h3><p>Légumes frais, viande ou poisson au choix.</p><p class="prix">1 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20spaghetti%20saute%20(1000%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="Grillades"><div class="interieur"><h3>Poulet braisé entier</h3><p>Mariné aux épices, braisé au feu de bois.</p><p class="prix">4 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poulet%20braise%20entier%20(4500%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800" alt="Plat traditionnel"><div class="interieur"><h3>Pâte + sauce graine</h3><p>Le plat traditionnel, riche et savoureux.</p><p class="prix">1 200 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20une%20pate%20sauce%20graine%20(1200%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800" alt="Poisson"><div class="interieur"><h3>Poisson braisé + attiéké</h3><p>Poisson frais, attiéké, oignons, piment.</p><p class="prix">2 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poisson%20braise%20attieke%20(2000%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800" alt="Jus naturel"><div class="interieur"><h3>Jus naturels</h3><p>Bissap, gingembre, ananas. Frais et maison.</p><p class="prix">500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20jus%20naturel%20(500%20FCFA)" target="_blank">Commander</a></div></div>
 </div>
 </section>
 
@@ -127,6 +156,8 @@ footer a { color:#fdba74; }
 🛵 Livraison dans tout Porto-Novo
 </div>
 </section>
+</div>
+</div>
 
 <footer>
 🍽️ <b>Chez Mama</b> - Porto-Novo, Bénin<br>
