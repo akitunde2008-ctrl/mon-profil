@@ -8,7 +8,7 @@
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#0f172a; color:white; transition:.3s; }
 body.clair { background:#f1f5f9; color:#0f172a; }
-nav { position:sticky; top:0; background:#14532d; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; z-index:10; }
+nav { position:sticky; top:0; background:#14532d; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; z-index:10; flex-wrap:wrap; }
 nav .logo { font-weight:bold; font-size:19px; color:white; }
 nav a { color:white; text-decoration:none; margin-left:18px; font-weight:bold; }
 nav button { margin-left:18px; background:#22c55e; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:16px; }
@@ -28,7 +28,11 @@ h2 { font-size:28px; color:#22c55e; margin-bottom:25px; }
 .cartes { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
 .carte { background:#1e293b; color:white; padding:28px 20px; border-radius:15px; width:260px; }
 .carte h3 { color:#22c55e; margin-bottom:12px; }
+.carte .icone { font-size:45px; margin-bottom:15px; }
 .prix { font-size:21px; font-weight:bold; margin:15px 0; }
+.etoiles { color:#facc15; font-size:20px; margin-bottom:12px; }
+.avis { font-style:italic; margin-bottom:15px; line-height:1.5; }
+.nom-client { font-weight:bold; color:#22c55e; }
 #qrcode { background:white; padding:12px; border-radius:12px; }
 .whatsapp { position:fixed; bottom:22px; right:22px; background:#25d366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:20; }
 footer { background:#14532d; color:white; text-align:center; padding:22px; }
@@ -40,6 +44,7 @@ footer { background:#14532d; color:white; text-align:center; padding:22px; }
 <div>
 <a href="#accueil">Accueil</a>
 <a href="cv.html">CV</a>
+<a href="#projets">Projets</a>
 <a href="#services">Services</a>
 <a href="#contact">Contact</a>
 <button onclick="document.body.classList.toggle('clair')">🌙</button>
@@ -66,12 +71,30 @@ footer { background:#14532d; color:white; text-align:center; padding:22px; }
 <div class="competence">Cybersécurité (HTB) <div class="barre"><div style="width:45%"></div></div></div>
 </section>
 
+<section id="projets">
+<h2>Mes projets</h2>
+<div class="cartes">
+<div class="carte"><div class="icone">🌐</div><h3>Mon site portfolio</h3><p>Le site que tu visites en ce moment : menu, horloge, mode sombre, QR code et commandes WhatsApp.</p><br><a class="bouton" href="#accueil">Voir</a></div>
+<div class="carte"><div class="icone">📄</div><h3>Mon CV en ligne</h3><p>CV professionnel avec photo, compétences et téléchargement en PDF.</p><br><a class="bouton" href="cv.html">Voir</a></div>
+<div class="carte"><div class="icone">🔐</div><h3>Cybersécurité HTB</h3><p>Entraînement sur Hack The Box : résolution de machines et apprentissage de la sécurité.</p><br><a class="bouton" href="#contact">Me contacter</a></div>
+</div>
+</section>
+
 <section id="services">
 <h2>Mes services</h2>
 <div class="cartes">
 <div class="carte"><h3>🌐 Site vitrine</h3><p>Un site moderne pour présenter ton activité.</p><p class="prix">À partir de 25 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Wassiou%2C%20je%20veux%20commander%20un%20site%20vitrine" target="_blank">Commander</a></div>
 <div class="carte"><h3>📄 CV en ligne</h3><p>Ton CV professionnel avec lien et PDF.</p><p class="prix">À partir de 10 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Wassiou%2C%20je%20veux%20commander%20un%20CV%20en%20ligne" target="_blank">Commander</a></div>
 <div class="carte"><h3>🛠️ Modification de site</h3><p>Corrections et améliorations de ton site existant.</p><p class="prix">Sur devis</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Wassiou%2C%20je%20veux%20modifier%20mon%20site%20web" target="_blank">Commander</a></div>
+</div>
+</section>
+
+<section id="temoignages">
+<h2>Ce que disent mes clients</h2>
+<div class="cartes">
+<div class="carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p class="avis">"Travail rapide et propre. Mon CV en ligne est magnifique, je le partage partout."</p><p class="nom-client">Client satisfait</p></div>
+<div class="carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p class="avis">"Il a créé le site de ma boutique en quelques jours. Les clients commandent direct sur WhatsApp."</p><p class="nom-client">Cliente satisfaite</p></div>
+<div class="carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p class="avis">"Sérieux, à l'écoute et prix abordables. Je recommande à 100%."</p><p class="nom-client">Client satisfait</p></div>
 </div>
 </section>
 
