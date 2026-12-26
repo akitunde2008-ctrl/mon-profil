@@ -3,71 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chez Mama - Restaurant à Porto-Novo</title>
+<title>Chez Mama - Restaurant à Porto-Novo | Cuisine béninoise</title>
+<meta name="description" content="Restaurant Chez Mama à Porto-Novo : cuisine béninoise faite maison, commande WhatsApp, livraison rapide.">
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#fff7ed; color:#431407; }
-nav { position:sticky; top:0; background:#9a3412; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; }
-nav .logo { font-weight:bold; font-size:20px; color:white; }
-nav a { color:white; text-decoration:none; margin-left:18px; font-weight:bold; }
-.hero { text-align:center; padding:70px 20px; background:linear-gradient(#ea580c,#9a3412); color:white; }
-.hero .icone { font-size:70px; }
-.hero h1 { font-size:42px; margin:15px 0 8px; }
-.hero p { font-size:18px; }
-section { max-width:900px; margin:auto; padding:50px 20px; text-align:center; }
-h2 { font-size:28px; color:#9a3412; margin-bottom:25px; }
-.cartes { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
-.carte { background:white; padding:25px 20px; border-radius:15px; width:260px; box-shadow:0 4px 15px rgba(0,0,0,.1); }
-.carte .icone { font-size:50px; margin-bottom:12px; }
-.carte h3 { color:#9a3412; margin-bottom:10px; }
-.prix { font-size:21px; font-weight:bold; margin:15px 0; color:#ea580c; }
-.bouton { display:inline-block; background:#22c55e; color:black; padding:12px 26px; border-radius:10px; text-decoration:none; font-weight:bold; }
-.infos { background:white; border-radius:15px; padding:30px; box-shadow:0 4px 15px rgba(0,0,0,.1); line-height:2; font-size:17px; }
-.whatsapp { position:fixed; bottom:22px; right:22px; background:#25d366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); }
-footer { background:#9a3412; color:white; text-align:center; padding:22px; }
-.retour { display:inline-block; margin:20px; color:#9a3412; font-weight:bold; text-decoration:none; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+html { scroll-behavior:smooth; }
+body { background:#fffaf5; color:#431407; }
+nav { position:sticky; top:0; background:rgba(67,20,7,.95); padding:15px 25px; display:flex; justify-content:space-between; align-items:center; z-index:10; flex-wrap:wrap; }
+nav .logo { font-weight:bold; font-size:22px; color:#fdba74; }
+nav a { color:white; text-decoration:none; margin-left:20px; font-weight:bold; }
+nav a:hover { color:#fdba74; }
+.hero { text-align:center; padding:110px 20px; color:white; background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover; }
+.hero h1 { font-size:52px; margin-bottom:12px; }
+.hero p { font-size:20px; margin-bottom:28px; }
+.bouton { display:inline-block; background:#ea580c; color:white; padding:14px 32px; border-radius:30px; text-decoration:none; font-weight:bold; margin:6px; transition:.3s; }
+.bouton:hover { background:#c2410c; transform:translateY(-3px); }
+.bouton.vert { background:#22c55e; color:black; }
+section { max-width:1050px; margin:auto; padding:65px 20px; text-align:center; }
+h2 { font-size:32px; color:#9a3412; margin-bottom:12px; }
+.sous-titre { color:#78716c; margin-bottom:35px; }
+.cartes { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; }
+.carte { background:white; border-radius:18px; width:300px; overflow:hidden; box-shadow:0 8px 25px rgba(0,0,0,.12); transition:.3s; text-align:left; }
+.carte:hover { transform:translateY(-8px); }
+.carte img { width:100%; height:190px; object-fit:cover; }
+.carte .contenu { padding:20px; }
+.carte h3 { color:#9a3412; margin-bottom:8px; }
+.carte p { color:#57534e; line-height:1.5; }
+.prix { font-size:22px; font-weight:bold; color:#ea580c; margin:14px 0; }
+.carte .bouton { padding:11px 24px; margin:0; }
+.stats { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.stat { background:#9a3412; color:white; padding:28px; border-radius:18px; width:220px; }
+.stat .nombre { font-size:36px; font-weight:bold; color:#fdba74; }
+.avis-carte { background:white; padding:28px 22px; border-radius:18px; width:300px; box-shadow:0 8px 25px rgba(0,0,0,.1); }
+.etoiles { color:#f59e0b; font-size:20px; margin-bottom:12px; }
+.avis-carte p { font-style:italic; color:#57534e; line-height:1.6; margin-bottom:14px; }
+.nom { font-weight:bold; color:#9a3412; }
+form { background:white; max-width:520px; margin:auto; padding:32px; border-radius:18px; box-shadow:0 8px 25px rgba(0,0,0,.12); text-align:left; }
+form label { font-weight:bold; display:block; margin:16px 0 6px; }
+form input, form select { width:100%; padding:13px; border:2px solid #fed7aa; border-radius:10px; font-size:16px; }
+form button { width:100%; margin-top:24px; border:none; cursor:pointer; font-size:17px; }
+.infos { background:white; border-radius:18px; padding:32px; box-shadow:0 8px 25px rgba(0,0,0,.1); line-height:2.1; font-size:17px; }
+.whatsapp { position:fixed; bottom:22px; right:22px; background:#25d366; color:white; width:62px; height:62px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:31px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:20; }
+footer { background:#431407; color:white; text-align:center; padding:32px 20px; line-height:1.9; }
+footer a { color:#fdba74; }
 </style>
 </head>
 <body>
 <nav>
 <div class="logo">🍽️ Chez Mama</div>
 <div>
+<a href="#accueil">Accueil</a>
 <a href="#menu">Menu</a>
-<a href="#infos">Infos</a>
+<a href="#avis">Avis</a>
+<a href="#reservation">Réserver</a>
+<a href="#contact">Contact</a>
 </div>
 </nav>
 
-<div class="hero">
-<div class="icone">🍲</div>
+<div class="hero" id="accueil">
 <h1>Chez Mama</h1>
-<p>La meilleure cuisine béninoise de Porto-Novo, faite maison avec amour ❤️</p>
+<p>La cuisine béninoise faite maison, au cœur de Porto-Novo 🇧🇯</p>
+<a class="bouton" href="#menu">Voir le menu</a>
+<a class="bouton vert" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander" target="_blank">💬 Commander sur WhatsApp</a>
 </div>
+
+<section>
+<h2>Pourquoi nous choisir ?</h2>
+<p class="sous-titre">Des plats frais, généreux et préparés chaque jour</p>
+<div class="stats">
+<div class="stat"><div class="nombre">10+</div>ans d'expérience</div>
+<div class="stat"><div class="nombre">5000+</div>clients satisfaits</div>
+<div class="stat"><div class="nombre">30 min</div>livraison moyenne</div>
+<div class="stat"><div class="nombre">4,9 ⭐</div>note moyenne</div>
+</div>
+</section>
 
 <section id="menu">
 <h2>Notre menu</h2>
+<p class="sous-titre">Clique sur Commander, le message est déjà écrit pour toi</p>
 <div class="cartes">
-<div class="carte"><div class="icone">🍚</div><h3>Riz au gras + poulet</h3><p>Riz parfumé, poulet braisé, sauce tomate maison.</p><p class="prix">1 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20riz%20au%20gras%20poulet" target="_blank">Commander</a></div>
-<div class="carte"><div class="icone">🍝</div><h3>Spaghetti sauté</h3><p>Spaghetti, légumes frais, viande ou poisson au choix.</p><p class="prix">1 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20spaghetti%20saute" target="_blank">Commander</a></div>
-<div class="carte"><div class="icone">🐟</div><h3>Poisson braisé + attiéké</h3><p>Poisson frais braisé, attiéké, oignons et piment.</p><p class="prix">2 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poisson%20braise%20attieke" target="_blank">Commander</a></div>
-<div class="carte"><div class="icone">🥘</div><h3>Pâte + sauce graine</h3><p>Le plat traditionnel, sauce graine riche et savoureuse.</p><p class="prix">1 200 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20une%20pate%20sauce%20graine" target="_blank">Commander</a></div>
-<div class="carte"><div class="icone">🍗</div><h3>Poulet braisé entier</h3><p>Poulet entier mariné et braisé au feu de bois.</p><p class="prix">4 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poulet%20braise%20entier" target="_blank">Commander</a></div>
-<div class="carte"><div class="icone">🥤</div><h3>Jus naturels</h3><p>Bissap, gingembre, ananas. Frais et faits maison.</p><p class="prix">500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20jus%20naturel" target="_blank">Commander</a></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800" alt="Riz au gras"><div class="contenu"><h3>Riz au gras + poulet</h3><p>Riz parfumé, poulet braisé, sauce tomate maison.</p><p class="prix">1 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20riz%20au%20gras%20poulet%20(1500%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800" alt="Spaghetti"><div class="contenu"><h3>Spaghetti sauté</h3><p>Légumes frais, viande ou poisson au choix.</p><p class="prix">1 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20spaghetti%20saute%20(1000%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="Grillades"><div class="contenu"><h3>Poulet braisé entier</h3><p>Mariné aux épices, braisé au feu de bois.</p><p class="prix">4 500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poulet%20braise%20entier%20(4500%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800" alt="Plat traditionnel"><div class="contenu"><h3>Pâte + sauce graine</h3><p>Le plat traditionnel, riche et savoureux.</p><p class="prix">1 200 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20une%20pate%20sauce%20graine%20(1200%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800" alt="Poisson"><div class="contenu"><h3>Poisson braisé + attiéké</h3><p>Poisson frais, attiéké, oignons, piment.</p><p class="prix">2 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20poisson%20braise%20attieke%20(2000%20FCFA)" target="_blank">Commander</a></div></div>
+<div class="carte"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800" alt="Jus naturel"><div class="contenu"><h3>Jus naturels</h3><p>Bissap, gingembre, ananas. Frais et maison.</p><p class="prix">500 FCFA</p><a class="bouton" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander%20un%20jus%20naturel%20(500%20FCFA)" target="_blank">Commander</a></div></div>
 </div>
 </section>
 
-<section id="infos">
-<h2>Infos pratiques</h2>
+<section id="avis">
+<h2>Nos clients parlent</h2>
+<p class="sous-titre">Merci pour votre confiance ❤️</p>
+<div class="cartes">
+<div class="avis-carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p>"Le meilleur riz au gras de Porto-Novo, je commande chaque semaine !"</p><div class="nom">Aïcha M.</div></div>
+<div class="avis-carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p>"Livraison rapide, plats chauds et généreux. Service impeccable."</p><div class="nom">Koffi D.</div></div>
+<div class="avis-carte"><div class="etoiles">⭐⭐⭐⭐⭐</div><p>"On se croirait à la maison. Mama cuisine avec le cœur."</p><div class="nom">Fatima S.</div></div>
+</div>
+</section>
+
+<section id="reservation">
+<h2>Réserver une table</h2>
+<p class="sous-titre">Remplis, clique, et ta réservation arrive sur notre WhatsApp</p>
+<form onsubmit="reserver(event)">
+<label>Ton nom</label>
+<input id="nom" type="text" placeholder="Ex : Jean" required>
+<label>Nombre de personnes</label>
+<select id="personnes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+<label>Date</label>
+<input id="date" type="date" required>
+<label>Heure</label>
+<input id="heure" type="time" required>
+<button class="bouton vert" type="submit">💬 Réserver sur WhatsApp</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>Nous trouver</h2>
+<p class="sous-titre">On t'attend !</p>
 <div class="infos">
 📍 Porto-Novo, Bénin<br>
-🕐 Ouvert tous les jours : 8h - 22h<br>
-📱 Commandes : 01 59 76 18 21<br>
-🛵 Livraison possible dans Porto-Novo
+🕐 Tous les jours : 8h - 22h<br>
+📱 01 59 76 18 21<br>
+🛵 Livraison dans tout Porto-Novo
 </div>
-<br>
-<a class="retour" href="index.html">⬅ Retour au site de Wassiou</a>
 </section>
 
-<footer>© 2026 Chez Mama - Site démo créé par Wassiou.dev</footer>
+<footer>
+🍽️ <b>Chez Mama</b> - Porto-Novo, Bénin<br>
+Site démo créé par <a href="index.html">Wassiou.dev</a> - Tu veux un site comme celui-ci pour ton activité ?<br>
+<a href="index.html">⬅ Retour au site de Wassiou</a>
+</footer>
 <a class="whatsapp" href="https://wa.me/2290159761821?text=Bonjour%20Chez%20Mama%2C%20je%20veux%20commander" target="_blank">💬</a>
+
+<script>
+function reserver(e){
+  e.preventDefault();
+  var texte = "Bonjour Chez Mama, je suis " + document.getElementById('nom').value +
+    ". Je veux réserver une table pour " + document.getElementById('personnes').value +
+    " personne(s) le " + document.getElementById('date').value +
+    " à " + document.getElementById('heure').value + ".";
+  window.open("https://wa.me/2290159761821?text=" + encodeURIComponent(texte), "_blank");
+}
+</script>
 </body>
 </html>
