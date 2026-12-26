@@ -12,7 +12,7 @@ nav { position:sticky; top:0; background:#14532d; padding:15px 25px; display:fle
 nav .logo { font-weight:bold; font-size:19px; color:white; }
 nav a { color:white; text-decoration:none; margin-left:18px; font-weight:bold; }
 nav button { margin-left:18px; background:#22c55e; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:16px; }
-section { max-width:900px; margin:auto; padding:50px 20px; text-align:center; animation: apparaitre 1s ease; }
+section { max-width:1000px; margin:auto; padding:50px 20px; text-align:center; animation: apparaitre 1s ease; }
 @keyframes apparaitre { from { opacity:0; transform:translateY(25px);} to { opacity:1; transform:none;} }
 .hero img { width:170px; height:170px; object-fit:cover; border-radius:50%; border:5px solid #22c55e; }
 .hero h1 { font-size:38px; margin:20px 0 8px; }
@@ -45,6 +45,7 @@ footer { background:#14532d; color:white; text-align:center; padding:22px; }
 <a href="#accueil">Accueil</a>
 <a href="cv.html">CV</a>
 <a href="#projets">Projets</a>
+<a href="jeu.html">🎮 Jeu</a>
 <a href="#services">Services</a>
 <a href="#contact">Contact</a>
 <button onclick="document.body.classList.toggle('clair')">🌙</button>
@@ -60,6 +61,7 @@ footer { background:#14532d; color:white; text-align:center; padding:22px; }
 <br>
 <a class="bouton" href="cv.html">📄 Voir mon CV</a>
 <a class="bouton vert" href="#services">💼 Mes services</a>
+<a class="bouton" href="jeu.html">🎮 Jouer à mon jeu</a>
 </section>
 
 <section>
@@ -74,7 +76,8 @@ footer { background:#14532d; color:white; text-align:center; padding:22px; }
 <section id="projets">
 <h2>Mes projets</h2>
 <div class="cartes">
-<div class="carte"><div class="icone">🍽️</div><h3>Site démo restaurant</h3><p>Exemple de site professionnel pour un restaurant : photos, menu, réservation et commande WhatsApp. Clique pour visiter !</p><br><a class="bouton" href="demo.html?v=2">Voir la démo</a></div>
+<div class="carte"><div class="icone">🍽️</div><h3>Site démo restaurant</h3><p>Site professionnel pour un restaurant : menu fixe à côté, photos, réservation et commande WhatsApp.</p><br><a class="bouton" href="demo.html?v=3">Voir la démo</a></div>
+<div class="carte"><div class="icone">🎮</div><h3>Pierre Papier Ciseaux</h3><p>Mon jeu en JavaScript : affronte l'ordinateur, premier à 5 points gagne. Clique et joue !</p><br><a class="bouton" href="jeu.html">Jouer</a></div>
 <div class="carte"><div class="icone">🌐</div><h3>Mon site portfolio</h3><p>Le site que tu visites en ce moment : menu, horloge, mode sombre, QR code et commandes WhatsApp.</p><br><a class="bouton" href="#accueil">Voir</a></div>
 <div class="carte"><div class="icone">📄</div><h3>Mon CV en ligne</h3><p>CV professionnel avec photo, compétences et téléchargement en PDF.</p><br><a class="bouton" href="cv.html">Voir</a></div>
 <div class="carte"><div class="icone">🔐</div><h3>Cybersécurité HTB</h3><p>Entraînement sur Hack The Box : résolution de machines et apprentissage de la sécurité.</p><br><a class="bouton" href="#contact">Me contacter</a></div>
