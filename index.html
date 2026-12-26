@@ -1,266 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <style>
-        body{
-            background-color: #111;
-            color: white;
-            font-family: Arial, Helvetica, sans-serif;
-            text-align: center;
-        }
-
-        h1{
-            color: gold;
-        }
-
-        button{
-            background-color: gold;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        ul{
-            list-style: none;
-            padding: 0;
-        }
-
-        a{
-            color: cyan;
-        }
-
-        h2{
-            color: lime;
-        }
-
-        img{
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid gold;
-        }
-
-        .trophee {
-            position: fixed;
-            top: -50px;
-            font-size: 35px;
-            animation: tomber 3s linear forwards;
-            z-index: 999;
-        }
-
-        @keyframes tomber {
-            to {
-                transform: translateY(110vh) rotate(360deg);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOIBI Wassiou Ayinde - Développeur Web</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f172a; color:white; transition:.3s; }
+body.clair { background:#f1f5f9; color:#0f172a; }
+nav { position:sticky; top:0; background:#14532d; padding:15px 25px; display:flex; justify-content:space-between; align-items:center; z-index:10; }
+nav .logo { font-weight:bold; font-size:19px; color:white; }
+nav a { color:white; text-decoration:none; margin-left:18px; font-weight:bold; }
+nav button { margin-left:18px; background:#22c55e; border:none; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:16px; }
+section { max-width:900px; margin:auto; padding:50px 20px; text-align:center; animation: apparaitre 1s ease; }
+@keyframes apparaitre { from { opacity:0; transform:translateY(25px);} to { opacity:1; transform:none;} }
+.hero img { width:170px; height:170px; object-fit:cover; border-radius:50%; border:5px solid #22c55e; }
+.hero h1 { font-size:38px; margin:20px 0 8px; }
+.hero .poste { color:#22c55e; font-size:20px; font-weight:bold; }
+#horloge { font-size:30px; font-weight:bold; margin:20px 0; color:#22c55e; }
+.bouton { display:inline-block; background:#22c55e; color:black; padding:13px 28px; border-radius:10px; text-decoration:none; font-weight:bold; margin:8px; }
+.bouton.vert { background:#14532d; color:white; }
+h2 { font-size:28px; color:#22c55e; margin-bottom:25px; }
+.competence { text-align:left; margin:15px 0; font-weight:bold; }
+.barre { background:#334155; height:14px; border-radius:10px; overflow:hidden; margin-top:6px; }
+.barre div { height:100%; background:#22c55e; border-radius:10px; animation: remplir 1.5s ease; }
+@keyframes remplir { from { width:0; } }
+.cartes { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+.carte { background:#1e293b; color:white; padding:28px 20px; border-radius:15px; width:260px; }
+.carte h3 { color:#22c55e; margin-bottom:12px; }
+.prix { font-size:21px; font-weight:bold; margin:15px 0; }
+#qrcode { background:white; padding:12px; border-radius:12px; }
+.whatsapp { position:fixed; bottom:22px; right:22px; background:#25d366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:20; }
+footer { background:#14532d; color:white; text-align:center; padding:22px; }
+</style>
 </head>
+<body>
+<nav>
+<div class="logo">Wassiou.dev</div>
+<div>
+<a href="#accueil">Accueil</a>
+<a href="cv.html">CV</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+<button onclick="document.body.classList.toggle('clair')">🌙</button>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<img src="profil.png" alt="Photo de Wassiou">
+<h1>MOIBI Wassiou Ayinde</h1>
+<p class="poste">Développeur web débutant - Porto-Novo, Bénin</p>
+<div id="horloge">00:00:00</div>
+<p>Je crée des sites web modernes pour les particuliers et les entreprises.</p>
+<br>
+<a class="bouton" href="cv.html">📄 Voir mon CV</a>
+<a class="bouton vert" href="#services">💼 Mes services</a>
+</section>
+
+<section>
+<h2>Mes compétences</h2>
+<div class="competence">HTML <div class="barre"><div style="width:80%"></div></div></div>
+<div class="competence">CSS <div class="barre"><div style="width:70%"></div></div></div>
+<div class="competence">JavaScript <div class="barre"><div style="width:55%"></div></div></div>
+<div class="competence">Git / GitHub <div class="barre"><div style="width:65%"></div></div></div>
+<div class="competence">Cybersécurité (HTB) <div class="barre"><div style="width:45%"></div></div></div>
+</section>
+
+<section id="services">
+<h2>Mes services</h2>
+<div class="cartes">
+<div class="carte"><h3>🌐 Site vitrine</h3><p>Un site moderne pour présenter ton activité.</p><p class="prix">À partir de 25 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821">Commander</a></div>
+<div class="carte"><h3>📄 CV en ligne</h3><p>Ton CV professionnel avec lien et PDF.</p><p class="prix">À partir de 10 000 FCFA</p><a class="bouton" href="https://wa.me/2290159761821">Commander</a></div>
+<div class="carte"><h3>🛠️ Modification de site</h3><p>Corrections et améliorations de ton site existant.</p><p class="prix">Sur devis</p><a class="bouton" href="https://wa.me/2290159761821">Commander</a></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Scanne pour partager mon site</h2>
+<img id="qrcode" alt="QR code de mon site">
+<p style="margin-top:15px;">📱 01 59 76 18 21<br>✉️ akitunde2008@gmail.com</p>
+</section>
+
+<footer>© 2026 MOIBI Wassiou Ayinde - Tous droits réservés</footer>
+<a class="whatsapp" href="https://wa.me/2290159761821">💬</a>
 
 <script>
-    let likes = 0;
-    function Liker() {
-       
-        likes = likes + 1;
-
-    document.getElementById("computer").innerText = likes;
-
-     if(likes == 10) {
-            alert("Merci pour les 10 LIkes ❤️")
-        }
-    }
-
-    function direBonjour() {
-        let nom = 
-    document.getElementById("prenom").value;
-
-    if (nom == "") {
-        document.getElementById("message").innerText = "Ecris ton prénom d'abord !";
-        document.getElementById("message").style.color = "red";
-    } else {
-        document.getElementById("message").innerText = "Bonjour " + nom + " ! Bienvenue sur mon profil."
-        document.getElementById("message").style.color = "lightgreen";
-    }
-    
-    }
-
-    let sombre = true;
-
-    let score = 0; let dejaTrouve = false;
-    function changerTheme() {
-        if (sombre == true) {
-            document.body.style.backgroundColor = "white";
-        }
-    }
-
-    function verifier() {
-        let rep = 
-        document.getElementById("reponse").value.toLowerCase();
-
-        if (rep == "real madrid" && dejaTrouve == false) {
-             document.getElementById("resultat").innerText = "Bravo ! Bonne réponse 🏆";
-
-              document.getElementById("resultat").style.color = "lightgreen";
-
-              score = score + 1;
-
-              dejaTrouve = true ;
-              document.getElementById("score").innerText = score;
-
-              verifierScore();
-
-        } else {
-
-            document.getElementById("resultat").innerText = "Raté ! Essaie encore.";
-
-            document.getElementById("resultat").style.color = "red";
-        }
-    }
-
-    let dejaTrouve2 = false
-    function verifier2() {
-        let rep = 
-        document.getElementById("reponse2").value.toLowerCase();
-
-        if (rep == "rodri" && dejaTrouve2 == false) {
-             document.getElementById("resultat2").innerText = "Bravo ! Bonne réponse 🏆";
-             
-              document.getElementById("resultat2").style.color = "lightgreen";
-              
-              score = score + 1;
-
-              dejaTrouve2 = true ;
-
-              document.getElementById("score").innerText = score;
-
-              verifierScore();
-
-        } else if(dejaTrouve2 == true)  {
-
-            document.getElementById("resultat2").innerText = "Tu as deja trouve celle-ci !";
-
-            
-        } else {
-
-            document.getElementById("resultat2").innerText = "Raté ! Essaie encore.";
-
-            document.getElementById("resultat2").style.color = "red";
-        }
-    }
-
-    function verifierScore() {
-
-        if (score == 2) {
-
-            document.getElementById("final").innerText = " 🏆 CHAMPION ! Tu as tout trouvé !";
-
-            document.getElementById("final").style.color = "gold";
-
-            pluieTrophees();
-        }
-    }
-
-        function recommencer() {
-            score = 0;
-            dejaTrouve = false;
-            dejaTrouve2 = false;
-            document.getElementById("score").innerText = score;
-
-            document.getElementById("reponse").value = "";
-
-            document.getElementById("reponse2").value = "";
-
-            document.getElementById("resultat").innerText = "";
-
-            document.getElementById("resultat2").innerText= "";
-
-            document.getElementById("final").innerText = "";
-        }
-    
-    function afficherHeure() {
-
-        let maintenant = new Date();
-
-        document.getElementById("horloge").innerText = "🕧 " + maintenant.toLocaleTimeString();
-    }
-
-   
-   function pluieTrophees() {
-    let emojis = ["🏅", "🏆", "⚽", "✌🏻"];
-
-    for (let i = 0; i < 30; i++) {
-        let t = document.createElement("span");
-        t.innerText = emojis[Math.floor(Math.random() * 4)];
-        t.className = "trophee";
-        t.style.left = Math.random() * 100 + "vw";
-        t.style.animationDelay = Math.random() * 1 + "s";
-        document.body.appendChild(t);
-
-        setTimeout(function() { t.remove(); }, 4000);
-    }
-   }
+function majHorloge(){
+  document.getElementById('horloge').textContent = new Date().toLocaleTimeString('fr-FR');
+}
+setInterval(majHorloge, 1000); majHorloge();
+document.getElementById('qrcode').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(window.location.href);
 </script>
-<body>
-
-    <button onclick="changerTheme()">Changer de thème</button>
-    <br><br>
-    <h3 id="horloge"></h3>
-    <br><br>
-    <img src="profil.png" width="150">
-
-    <h1>MOIBI WASSIOU</h1>
-    <p>Je suis passionné de foot et</p>
-    <p>j'apprends la programmation.</p>
-
-    <h2>Mes passions</h2>
-    <ul>
-        <li>⚽Football</li>
-        <li>🎵Musique</li>
-        <li>👨‍💻Code</li>
-    </ul>
-    <input id="prenom" placeholder="Ton prenom" >
-    <p>Qui a gagne la ligue des Champions 2024 ?</p>
-    <input id="reponse" placeholder="Ta reponse">
-    
-    <button onclick="verifier()">Verifier</button>
-    <p id="resultat"></p>
-    <p>Qui a gagne le ballon d'or 2024 ?</p>
-    <input id="reponse2" placeholder="Ta reponse">
-    
-    <button onclick="verifier2()">Verifier</button>
-    <p id="resultat2"></p>
-    <p>Score : <span id="score">0</span></p>
-    <h2 id="final"></h2>
-    <button onclick="recommencer()">Recommencer le quiz</button>
-    <button onclick="direBonjour()">Dire bonjour</button>
-    <p id="message"></p>
-    <br><br>
-    <button onclick="alert( 'Salut ! Contacte-moi sur tiktok : @wassiou_ayinde')">Me contacter </button>
-    <br><br>
-    <a href="https://wa.me/2290159761821? text=Salut%Wassiou%20site" target="_blank">
-        <button style="background-color: #25D366; color: white; border: none; padding: 12px 20px; border-radius: 25px; font-size: 16px; cursor: pointer;">
-            💬Me contacter sur whatsApp
-        </button>
-
-    </a>
-    <br><br>
-    <button onclick="Liker()">❤️ J'aime : <span id="computer">0</span></button>
-    <br>
-    <br>
-    <a href="https://www.tiktok.com/@wassiou_ayinde">Mon tiktok</a>
-
-    <script>
-         afficherHeure();
-
-    setInterval(afficherHeure, 1008);
-    </script>
-    <br><br>
-<a href="cv.html" style="display:inline-block; background:#22c55e; color:black; padding:12px 25px; border-radius:10px; text-decoration:none; font-weight:bold;">📄 Voir mon CV</a>
-
 </body>
 </html>
