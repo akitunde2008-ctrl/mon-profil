@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: #111;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        h1{
+            color: gold;
+        }
+
+        button{
+            background-color: gold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+        }
+
+        a{
+            color: cyan;
+        }
+
+        h2{
+            color: lime;
+        }
+
+        img{
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid gold;
+        }
+
+        .trophee {
+            position: fixed;
+            top: -50px;
+            font-size: 35px;
+            animation: tomber 3s linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes tomber {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<script>
+    let likes = 0;
+    function Liker() {
+       
+        likes = likes + 1;
+
+    document.getElementById("computer").innerText = likes;
+
+     if(likes == 10) {
+            alert("Merci pour les 10 LIkes ❤️")
+        }
+    }
+
+    function direBonjour() {
+        let nom = 
+    document.getElementById("prenom").value;
+
+    if (nom == "") {
+        document.getElementById("message").innerText = "Ecris ton prénom d'abord !";
+        document.getElementById("message").style.color = "red";
+    } else {
+        document.getElementById("message").innerText = "Bonjour " + nom + " ! Bienvenue sur mon profil."
+        document.getElementById("message").style.color = "lightgreen";
+    }
+    
+    }
+
+    let sombre = true;
+
+    let score = 0; let dejaTrouve = false;
+    function changerTheme() {
+        if (sombre == true) {
+            document.body.style.backgroundColor = "white";
+        }
+    }
+
+    function verifier() {
+        let rep = 
+        document.getElementById("reponse").value.toLowerCase();
+
+        if (rep == "real madrid" && dejaTrouve == false) {
+             document.getElementById("resultat").innerText = "Bravo ! Bonne réponse 🏆";
+
+              document.getElementById("resultat").style.color = "lightgreen";
+
+              score = score + 1;
+
+              dejaTrouve = true ;
+              document.getElementById("score").innerText = score;
+
+              verifierScore();
+
+        } else {
+
+            document.getElementById("resultat").innerText = "Raté ! Essaie encore.";
+
+            document.getElementById("resultat").style.color = "red";
+        }
+    }
+
+    let dejaTrouve2 = false
+    function verifier2() {
+        let rep = 
+        document.getElementById("reponse2").value.toLowerCase();
+
+        if (rep == "rodri" && dejaTrouve2 == false) {
+             document.getElementById("resultat2").innerText = "Bravo ! Bonne réponse 🏆";
+             
+              document.getElementById("resultat2").style.color = "lightgreen";
+              
+              score = score + 1;
+
+              dejaTrouve2 = true ;
+
+              document.getElementById("score").innerText = score;
+
+              verifierScore();
+
+        } else if(dejaTrouve2 == true)  {
+
+            document.getElementById("resultat2").innerText = "Tu as deja trouve celle-ci !";
+
+            
+        } else {
+
+            document.getElementById("resultat2").innerText = "Raté ! Essaie encore.";
+
+            document.getElementById("resultat2").style.color = "red";
+        }
+    }
+
+    function verifierScore() {
+
+        if (score == 2) {
+
+            document.getElementById("final").innerText = " 🏆 CHAMPION ! Tu as tout trouvé !";
+
+            document.getElementById("final").style.color = "gold";
+
+            pluieTrophees();
+        }
+    }
+
+        function recommencer() {
+            score = 0;
+            dejaTrouve = false;
+            dejaTrouve2 = false;
+            document.getElementById("score").innerText = score;
+
+            document.getElementById("reponse").value = "";
+
+            document.getElementById("reponse2").value = "";
+
+            document.getElementById("resultat").innerText = "";
+
+            document.getElementById("resultat2").innerText= "";
+
+            document.getElementById("final").innerText = "";
+        }
+    
+    function afficherHeure() {
+
+        let maintenant = new Date();
+
+        document.getElementById("horloge").innerText = "🕧 " + maintenant.toLocaleTimeString();
+    }
+
+   
+   function pluieTrophees() {
+    let emojis = ["🏅", "🏆", "⚽", "✌🏻"];
+
+    for (let i = 0; i < 30; i++) {
+        let t = document.createElement("span");
+        t.innerText = emojis[Math.floor(Math.random() * 4)];
+        t.className = "trophee";
+        t.style.left = Math.random() * 100 + "vw";
+        t.style.animationDelay = Math.random() * 1 + "s";
+        document.body.appendChild(t);
+
+        setTimeout(function() { t.remove(); }, 4000);
+    }
+   }
+</script>
+<body>
+    <button onclick="changerTheme()">Changer de thème</button>
+    <br><br>
+    <h3 id="horloge"></h3>
+    <br><br>
+    <img src="profil.png" width="150">
+
+    <h1>MOIBI WASSIOU</h1>
+    <p>Je suis passionné de foot et</p>
+    <p>j'apprends la programmation.</p>
+
+    <h2>Mes passions</h2>
+    <ul>
+        <li>⚽Football</li>
+        <li>🎵Musique</li>
+        <li>👨‍💻Code</li>
+    </ul>
+    <input id="prenom" placeholder="Ton prenom" >
+    <p>Qui a gagne la ligue des Champions 2024 ?</p>
+    <input id="reponse" placeholder="Ta reponse">
+    
+    <button onclick="verifier()">Verifier</button>
+    <p id="resultat"></p>
+    <p>Qui a gagne le ballon d'or 2024 ?</p>
+    <input id="reponse2" placeholder="Ta reponse">
+    
+    <button onclick="verifier2()">Verifier</button>
+    <p id="resultat2"></p>
+    <p>Score : <span id="score">0</span></p>
+    <h2 id="final"></h2>
+    <button onclick="recommencer()">Recommencer le quiz</button>
+    <button onclick="direBonjour()">Dire bonjour</button>
+    <p id="message"></p>
+    <br><br>
+    <button onclick="alert( 'Salut ! Contacte-moi sur tiktok : @wassiou_ayinde')">Me contacter </button>
+    <br><br>
+    <a href="https://wa.me/2290159761821? text=Salut%Wassiou%20site" target="_blank">
+        <button style="background-color: #25D366; color: white; border: none; padding: 12px 20px; border-radius: 25px; font-size: 16px; cursor: pointer;">
+            💬Me contacter sur whatsApp
+        </button>
+
+    </a>
+    <br><br>
+    <button onclick="Liker()">❤️ J'aime : <span id="computer">0</span></button>
+    <br>
+    <br>
+    <a href="https://www.tiktok.com/@wassiou_ayinde">Mon tiktok</a>
+
+    <script>
+         afficherHeure();
+
+    setInterval(afficherHeure, 1008);
+    </script>
+
+</body>
+</html>
